@@ -1,14 +1,10 @@
 
 import json
-import time
 from datetime import datetime, timezone
 
 from nba_api.stats.endpoints import playergamelog
 
-# Stephen Curry
 JOGADOR_ID = 201939
-
-# Temporada NBA 2026-27
 TEMPORADA = "2026-27"
 
 def buscar_jogos():
@@ -24,7 +20,9 @@ def buscar_jogos():
     jogos = resposta.get_data_frames()[0]
 
     if jogos.empty:
-        raise Exception("Nenhum jogo encontrado.")
+        raise Exception(
+            f"Nenhum jogo encontrado para {TEMPORADA}."
+        )
 
     dados = []
 
@@ -42,16 +40,22 @@ def buscar_jogos():
     resultado = {
         "jogador": "Stephen Curry",
         "temporada": TEMPORADA,
-        "atualizado_em": datetime.now(timezone.utc).isoformat(),
+        "atualizado_em": datetime.now(
+            timezone.utc
+        ).isoformat(),
         "total_jogos": len(dados),
         "jogos": dados
     }
 
     with open("dados.json", "w", encoding="utf-8") as arquivo:
-        json.dump(resultado, arquivo, ensure_ascii=False, indent=2)
+        json.dump(
+            resultado,
+            arquivo,
+            ensure_ascii=False,
+            indent=2
+        )
 
     print(f"Sucesso! {len(dados)} jogos salvos.")
 
 if __name__ == "__main__":
     buscar_jogos()
-  
