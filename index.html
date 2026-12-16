@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<title>NBA PRO ANALYTICS</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#080d18;color:#f5f7fb;
+  font-family:Arial,sans-serif;
+}
+header{
+  padding:24px 18px;background:#101a2b;
+  border-bottom:1px solid #263650;
+}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:#f59e0b}
+.subtitle{color:#94a3b8;font-size:12px;margin-top:7px}
+main{max-width:850px;margin:auto;padding:18px}
+.section-title{font-size:17px;margin:22px 0 12px}
+.card{
+  background:#111c2e;border:1px solid #263650;
+  border-radius:14px;padding:17px;margin-bottom:14px;
+}
+.player{display:flex;align-items:center;gap:15px}
+.avatar{
+  width:65px;height:65px;border-radius:50%;
+  background:#263650;display:grid;place-items:center;
+  font-size:27px;font-weight:bold;color:#f59e0b;
+}
+.player h2{margin:0 0 6px;font-size:20px}
+.muted{color:#94a3b8;font-size:13px}
+.status{
+  display:inline-block;margin-top:10px;padding:6px 10px;
+  border-radius:20px;background:#392d16;color:#fbbf24;
+  font-size:11px;font-weight:bold;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+}
+.stat{
+  background:#0b1423;border-radius:10px;padding:15px;
+}
+.stat small{color:#94a3b8;font-size:12px}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+label{display:block;color:#94a3b8;font-size:13px;margin:14px 0 7px}
+select,input{
+  width:100%;padding:13px;border-radius:9px;
+  border:1px solid #34445e;background:#0b1423;
+  color:white;font-size:15px;
+}
+button{
+  width:100%;margin-top:16px;padding:14px;
+  border:0;border-radius:9px;background:#f59e0b;
+  color:#111827;font-weight:bold;font-size:15px;
+}
+.notice{
+  padding:13px;border-radius:9px;background:#17243a;
+  color:#cbd5e1;font-size:13px;line-height:1.5;
+}
+footer{text-align:center;color:#64748b;font-size:11px;padding:25px}
+@media(min-width:600px){
+  .grid{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">NBA <span>PRO</span> ANALYTICS</div>
+  <div class="subtitle">ESTATÍSTICAS • PROBABILIDADES • ODDS JUSTAS</div>
+</header>
+
+<main>
+  <div class="section-title">PAINEL DO JOGADOR</div>
+
+  <div class="card">
+    <div class="player">
+      <div class="avatar">SC</div>
+      <div>
+        <h2>Stephen Curry</h2>
+        <div class="muted">Golden State Warriors • Armador</div>
+        <div class="status">AGUARDANDO DADOS REAIS</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title">ESTATÍSTICAS</div>
+  <div class="grid">
+    <div class="stat"><small>Média de pontos</small><strong>—</strong></div>
+    <div class="stat"><small>Últimos 10 jogos</small><strong>—</strong></div>
+    <div class="stat"><small>Maior pontuação</small><strong>—</strong></div>
+    <div class="stat"><small>Menor pontuação</small><strong>—</strong></div>
+  </div>
+
+  <div class="section-title">ANÁLISE DE APOSTAS</div>
+  <div class="card">
+    <label for="player">Jogador</label>
+    <select id="player">
+      <option>Stephen Curry</option>
+    </select>
+
+    <label for="market">Mercado</label>
+    <select id="market">
+      <option>Pontos</option>
+      <option>Rebotes</option>
+      <option>Assistências</option>
+      <option>Bolas de 3</option>
+    </select>
+
+    <label for="line">Linha da aposta</label>
+    <input id="line" type="number" value="24.5" step="0.5">
+
+    <button onclick="analisar()">ANALISAR JOGADOR</button>
+    <div id="result" class="notice" style="margin-top:15px">
+      A análise aparecerá aqui quando conectarmos os dados reais da NBA.
+    </div>
+  </div>
+
+  <div class="section-title">FERRAMENTAS DE ANÁLISE</div>
+  <div class="grid">
+    <div class="stat"><small>Últimos 5 jogos</small><strong>—</strong></div>
+    <div class="stat"><small>Últimos 10 jogos</small><strong>—</strong></div>
+    <div class="stat"><small>Últimos 20 jogos</small><strong>—</strong></div>
+    <div class="stat"><small>Sequência atual</small><strong>—</strong></div>
+  </div>
+
+  <div class="notice">
+    <strong>Próxima atualização:</strong><br>
+    Conexão com estatísticas reais, cálculo de probabilidades,
+    taxa de acerto (Hit Rate) e odd justa.
+  </div>
+</main>
+
+<footer>NBA PRO ANALYTICS • VERSÃO 1.0</footer>
+
+<script>
+function analisar(){
+  const linha=document.getElementById("line").value;
+  const mercado=document.getElementById("market").value;
+  const resultado=document.getElementById("result");
+
+  if(linha==="" || Number(linha)<0){
+    resultado.textContent="Digite uma linha válida.";
+    return;
+  }
+
+  resultado.textContent=
+    "Jogador: Stephen Curry | Mercado: "+mercado+
+    " | Linha: "+linha+
+    ". Aguardando conexão com os dados reais para calcular a probabilidade e a odd justa.";
+}
+</script>
+</body>
+  </html>
+  
