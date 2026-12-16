@@ -18,7 +18,7 @@ def buscar_jogos():
         player_id=JOGADOR_ID,
         season=TEMPORADA,
         season_type_all_star="Regular Season",
-        timeout=60
+        timeout=120
     )
 
     jogos = resposta.get_data_frames()[0]
